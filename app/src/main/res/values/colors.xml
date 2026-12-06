@@ -5,4 +5,15 @@
     <color name="input_bg">#EDEAE3</color>
     <color name="button_green">#1C3D2E</color>
     <color name="text_gray">#6B6B6B</color>
+
+    <color name="primary">#234B3C</color>
+    <color name="primary_foreground">#FAF7F2</color>
+    <color name="app_background">#FAF7F2</color>
+    <color name="app_foreground">#172922</color>
+    <color name="card_background">#FFFFFF</color>
+    <color name="secondary_color">#ECE7E0</color>
+    <color name="accent_terracota">#C57E5D</color>
+    <color name="sage_green">#568B6E</color>
+    <color name="muted_foreground">#66706B</color>
+    <color name="custom_border">#1F382E</color>
 </resources>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <!-- Card de la imagen -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardMascota"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp">
+
+        <ImageView
+            android:id="@+id/iMascotaCard"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_launcher_foreground" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Nombre de la mascota -->
+    <TextView
+        android:id="@+id/tvNombreCard"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:fontFamily="serif"
+        android:text="Luna"
+        android:textColor="@color/app_foreground"
+        android:textSize="18sp"
+        android:textStyle="italic" />
+
+    <!-- Subtítulo (Especie • Edad) -->
+    <TextView
+        android:id="@+id/tvSubtituloCard"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="Perro • 3 años"
+        android:textColor="@color/muted_foreground"
+        android:textSize="12sp" />
+
+    <!-- Badge/Etiqueta de Estado -->
+    <TextView
+        android:id="@+id/tvEstadoCard"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_input_field"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="2dp"
+        android:text="DISPONIBLE"
+        android:textColor="@color/primary"
+        android:textSize="10sp"
+        android:textStyle="bold" />
+
+</LinearLayout>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_inicio"
+        android:icon="@drawable/ic_launcher_foreground"
+        android:title="Inicio" />
+    <item
+        android:id="@+id/nav_mascotas"
+        android:icon="@drawable/ic_launcher_foreground"
+        android:title="Mascotas" />
+    <item
+        android:id="@+id/nav_transitos"
+        android:icon="@drawable/ic_launcher_foreground"
+        android:title="Tránsitos" />
+    <item
+        android:id="@+id/nav_adopciones"
+        android:icon="@drawable/ic_launcher_foreground"
+        android:title="Adopciones" />
+    <item
+        android:id="@+id/nav_perfil"
+        android:icon="@drawable/ic_launcher_foreground"
+        android:title="Perfil" />
+
+</menu>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@+id/nav_inicio">
+
+    <!-- Los IDs (android:id) deben coincidir exactamente con los del archivo bottom_nav_menu.xml -->
+
+    <fragment
+        android:id="@+id/nav_inicio"
+        android:name="com.example.petbesti.ui.inicio.InicioFragment"
+        android:label="Inicio"
+        tools:layout="@layout/fragment_inicio" >
+        <action
+            android:id="@+id/action_nav_inicio_to_detalleMascotaFragment"
+            app:destination="@id/detalleMascotaFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_mascotas"
+        android:name="com.example.petbesti.ui.mascotas.MascotasFragment"
+        android:label="Mascotas"
+        tools:layout="@layout/fragment_mascotas" >
+        <action
+            android:id="@+id/action_nav_mascotas_to_cargarMascotaFragment"
+            app:destination="@id/cargarMascotaFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_transitos"
+        android:name="com.example.petbesti.ui.transitos.TransitosFragment"
+        android:label="Tránsitos"
+        tools:layout="@layout/fragment_transitos" />
+
+    <fragment
+        android:id="@+id/nav_adopciones"
+        android:name="com.example.petbesti.ui.adopciones.AdopcionesFragment"
+        android:label="Adopciones"
+        tools:layout="@layout/fragment_adopciones" />
+
+    <fragment
+        android:id="@+id/nav_perfil"
+        android:name="com.example.petbesti.ui.perfil.PerfilFragment"
+        android:label="Perfil"
+        tools:layout="@layout/fragment_perfil" />
+
+    <fragment
+        android:id="@+id/detalleMascotaFragment"
+        android:name="com.example.petbesti.ui.mascotas.DetalleMascotaFragment"
+        android:label="Detalle Mascota"
+        tools:layout="@layout/fragment_detalle_mascota" />
+    <fragment
+        android:id="@+id/cargarMascotaFragment"
+        android:name="com.example.petbesti.ui.mascotas.CargarMascotaFragment"
+        android:label="fragment_cargar_mascota"
+        tools:layout="@layout/fragment_cargar_mascota" />
+
+</navigation>
