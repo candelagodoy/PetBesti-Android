@@ -14,6 +14,8 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import androidx.navigation.Navigation;
+
 import com.example.petbesti.R;
 import com.example.petbesti.databinding.FragmentInicioBinding;
 import com.example.petbesti.model.Mascota;
@@ -33,6 +35,10 @@ public class InicioFragment extends Fragment {
         binding = FragmentInicioBinding.inflate(inflater, container, false);
 
         binding.rvMascotasRecientes.setLayoutManager(new LinearLayoutManager(getContext()));
+
+        binding.cardMisSolicitudes.setOnClickListener(v ->
+            Navigation.findNavController(v).navigate(R.id.action_nav_inicio_to_misSolicitudesFragment)
+        );
 
         mViewModel.getMResumen().observe(getViewLifecycleOwner(), new Observer<Resumen>() {
             @Override

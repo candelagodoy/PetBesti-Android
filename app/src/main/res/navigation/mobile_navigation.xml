@@ -15,6 +15,9 @@
         <action
             android:id="@+id/action_nav_inicio_to_detalleMascotaFragment"
             app:destination="@id/detalleMascotaFragment" />
+        <action
+            android:id="@+id/action_nav_inicio_to_misSolicitudesFragment"
+            app:destination="@id/misSolicitudesFragment" />
     </fragment>
 
     <fragment
@@ -43,7 +46,14 @@
         android:id="@+id/nav_perfil"
         android:name="com.example.petbesti.ui.perfil.PerfilFragment"
         android:label="Perfil"
-        tools:layout="@layout/fragment_perfil" />
+        tools:layout="@layout/fragment_perfil" >
+        <action
+            android:id="@+id/action_nav_perfil_to_logoutFragment"
+            app:destination="@id/logoutFragment" />
+        <action
+            android:id="@+id/action_nav_perfil_to_actualizarClaveFragment"
+            app:destination="@id/actualizarClaveFragment" />
+    </fragment>
 
     <fragment
         android:id="@+id/detalleMascotaFragment"
@@ -55,5 +65,20 @@
         android:name="com.example.petbesti.ui.mascotas.CargarMascotaFragment"
         android:label="fragment_cargar_mascota"
         tools:layout="@layout/fragment_cargar_mascota" />
+    <fragment
+        android:id="@+id/logoutFragment"
+        android:name="com.example.petbesti.ui.perfil.LogoutFragment"
+        android:label="fragment_logout"
+        tools:layout="@layout/fragment_logout" />
+    <fragment
+        android:id="@+id/actualizarClaveFragment"
+        android:name="com.example.petbesti.ui.perfil.ActualizarClaveFragment"
+        android:label="fragment_actualizar_clave"
+        tools:layout="@layout/fragment_actualizar_clave" />
+    <fragment
+        android:id="@+id/misSolicitudesFragment"
+        android:name="com.example.petbesti.ui.inicio.MisSolicitudesFragment"
+        android:label="Mis solicitudes"
+        tools:layout="@layout/fragment_mis_solicitudes" />
 
 </navigation>

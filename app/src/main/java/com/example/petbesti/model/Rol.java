@@ -1,30 +1,37 @@
 package com.example.petbesti.model;
 
-public class Rol {
-    private int IdRol;
-    private String TipoRol;
+import com.google.gson.annotations.SerializedName;
 
-    public Rol() {
-    }
+import java.io.Serializable;
+
+public class Rol implements Serializable {
+
+    @SerializedName("idRol")
+    private int idRol;
+
+    @SerializedName("tipoRol")
+    private String tipoRol;
+
+    public Rol() {}
 
     public Rol(int idRol, String tipoRol) {
-        this.IdRol = idRol;
-        this.TipoRol = tipoRol;
+        this.idRol = idRol;
+        this.tipoRol = tipoRol;
     }
 
     public int getIdRol() {
-        return IdRol;
+        return idRol;
     }
 
     public void setIdRol(int idRol) {
-        this.IdRol = idRol;
+        this.idRol = idRol;
     }
 
     public String getTipoRol() {
-        return TipoRol;
+        return tipoRol;
     }
 
     public void setTipoRol(String tipoRol) {
-        this.TipoRol = tipoRol;
+        this.tipoRol = tipoRol;
     }
 }

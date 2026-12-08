@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true"
+    android:fillViewport="false"
     android:background="@color/app_background"
     tools:context=".ui.perfil.PerfilFragment">
 
@@ -14,7 +14,7 @@
         android:orientation="vertical"
         android:paddingHorizontal="20dp"
         android:paddingTop="32dp"
-        android:paddingBottom="40dp">
+        android:paddingBottom="100dp">
 
         <!-- HEADER: CUENTA / Perfil -->
         <TextView
@@ -53,7 +53,6 @@
                 android:background="@drawable/bg_circle_avatar"
                 android:fontFamily="serif"
                 android:gravity="center"
-                android:text="M"
                 android:textColor="@color/primary"
                 android:textSize="36sp"
                 android:textStyle="italic" />
@@ -71,7 +70,6 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="serif"
-                    android:text="Martina Ríos"
                     android:textColor="@color/app_foreground"
                     android:textSize="24sp"
                     android:textStyle="italic" />
@@ -136,11 +134,11 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:background="@null"
+                    android:background="@drawable/bg_edit_text_perfil"
                     android:enabled="false"
                     android:inputType="textPersonName"
-                    android:paddingVertical="4dp"
-                    android:text="Martina"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="10dp"
                     android:textColor="@color/app_foreground"
                     android:textSize="15sp" />
 
@@ -167,11 +165,11 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:background="@null"
+                    android:background="@drawable/bg_edit_text_perfil"
                     android:enabled="false"
                     android:inputType="textPersonName"
-                    android:paddingVertical="4dp"
-                    android:text="Ríos"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="10dp"
                     android:textColor="@color/app_foreground"
                     android:textSize="15sp" />
 
@@ -198,11 +196,11 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:background="@null"
+                    android:background="@drawable/bg_edit_text_perfil"
                     android:enabled="false"
                     android:inputType="textEmailAddress"
-                    android:paddingVertical="4dp"
-                    android:text="martina@petbesti.com"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="10dp"
                     android:textColor="@color/app_foreground"
                     android:textSize="15sp" />
 
@@ -229,11 +227,11 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:background="@null"
+                    android:background="@drawable/bg_edit_text_perfil"
                     android:enabled="false"
                     android:inputType="phone"
-                    android:paddingVertical="4dp"
-                    android:text="+54 266 412 3456"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="10dp"
                     android:textColor="@color/app_foreground"
                     android:textSize="15sp" />
 
@@ -260,11 +258,11 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:background="@null"
+                    android:background="@drawable/bg_edit_text_perfil"
                     android:enabled="false"
                     android:inputType="textPostalAddress"
-                    android:paddingVertical="4dp"
-                    android:text="San Luis, Argentina"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="10dp"
                     android:textColor="@color/app_foreground"
                     android:textSize="15sp" />
 
@@ -291,11 +289,11 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:background="@null"
+                    android:background="@drawable/bg_edit_text_perfil"
                     android:enabled="false"
                     android:inputType="textMultiLine"
-                    android:paddingVertical="4dp"
-                    android:text="Amante de los animales. Tengo experiencia cuidando perros senior."
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="10dp"
                     android:textColor="@color/app_foreground"
                     android:textSize="15sp" />
 
@@ -311,18 +309,6 @@
                     android:visibility="gone"
                     tools:text="Mensaje de prueba"
                     tools:visibility="visible" />
-
-                <!-- BOTÓN GUARDAR CAMBIOS (VISIBLE AL EDITAR) -->
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnGuardarPerfil"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:layout_marginTop="16dp"
-                    android:text="Guardar Cambios"
-                    android:textColor="@color/white"
-                    android:visibility="gone"
-                    app:backgroundTint="@color/primary"
-                    app:cornerRadius="12dp" />
 
             </LinearLayout>
 
@@ -367,12 +353,14 @@
                     android:paddingVertical="18dp">
 
                     <ImageView
+                        android:id="@+id/ivEditarPerfilIcon"
                         android:layout_width="22dp"
                         android:layout_height="22dp"
                         android:src="@drawable/ic_user"
                         app:tint="#1F382E" />
 
                     <TextView
+                        android:id="@+id/tvEditarPerfil"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="16dp"
@@ -417,6 +405,7 @@
                         app:tint="#1F382E" />
 
                     <TextView
+                        android:id="@+id/tvCambiarPassword"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="16dp"

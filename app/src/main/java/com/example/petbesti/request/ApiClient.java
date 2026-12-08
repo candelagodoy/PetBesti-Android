@@ -5,6 +5,7 @@ import android.content.SharedPreferences;
 
 import com.example.petbesti.model.Mascota;
 import com.example.petbesti.model.Resumen;
+import com.example.petbesti.model.Usuario;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
@@ -24,6 +25,7 @@ import retrofit2.http.GET;
 import retrofit2.http.Header;
 import retrofit2.http.Multipart;
 import retrofit2.http.POST;
+import retrofit2.http.PUT;
 import retrofit2.http.Part;
 import retrofit2.http.Path;
 
@@ -82,6 +84,9 @@ public class ApiClient {
          @GET("api/Usuarios/resumen")
          Call<Resumen> resumen(@Header("Authorization")String token);
 
+         @GET("api/Usuarios/perfil")
+         Call<Usuario> perfil(@Header("Authorization")String token);
+
          @GET("api/Mascotas/recienLlegados")
          Call<List<Mascota>> recienLlegados(@Header("Authorization") String token);
 
@@ -96,5 +101,14 @@ public class ApiClient {
          Call<Mascota> cargarMascota(@Header("Authorization") String token,
                                      @Part MultipartBody.Part imagen,
                                      @Part("mascota") RequestBody mascota);
+
+         @PUT("api/Usuarios/actualizar")
+         Call<Usuario>actualizarUsuario(@Header("Authorization") String token,
+                                                @Body Usuario u);
+
+
+         @PUT("api/Usuarios/actualizarClave")
+         Call<Void> actualizarClave(@Header("Authorization") String token, @Body Map<String, String> body);
+
      }
 }

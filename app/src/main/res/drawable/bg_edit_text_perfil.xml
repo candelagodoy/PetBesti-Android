@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Estado habilitado (editando) -->
+    <item android:state_enabled="true">
+        <shape>
+            <solid android:color="@color/input_bg" />
+            <corners android:radius="8dp" />
+            <stroke android:width="1dp" android:color="@color/sage_green" />
+        </shape>
+    </item>
+
+    <!-- Estado deshabilitado (solo lectura) -->
+    <item android:state_enabled="false">
+        <shape>
+            <solid android:color="@android:color/transparent" />
+        </shape>
+    </item>
+</selector>
