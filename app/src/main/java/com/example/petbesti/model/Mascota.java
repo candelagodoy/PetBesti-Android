@@ -21,6 +21,19 @@ public class Mascota implements Serializable {
     public Mascota() {
     }
 
+    public Mascota(int idMascota, int idUsuario, String nombre, String especie, String raza, int edad, String unidadEdad, String tamanio, String foto, String fechaPublicacion, int idEstado, EstadoMascota estado, String nombreEstado, String descripcion){
+        this.idMascota = idMascota;
+        this.idUsuario = idUsuario;
+        this.nombre = nombre;
+        this.especie = especie;
+        this.raza = raza;
+        this.edad = edad;
+        this.unidadEdad = unidadEdad;
+        this.tamanio = tamanio;
+        this.foto = foto;
+        this.fechaPublicacion = fechaPublicacion;
+    }
+
     public int getIdMascota() {
         return idMascota;
     }

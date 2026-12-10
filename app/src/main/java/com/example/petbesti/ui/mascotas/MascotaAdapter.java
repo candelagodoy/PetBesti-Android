@@ -44,7 +44,7 @@ public class MascotaAdapter extends RecyclerView.Adapter<MascotaAdapter.MascotaV
         holder.tvEstadoCard.setText(mActual.getEstadoMascota());
 
         Glide.with(context)
-                .load(ApiClient.URLBASE + mActual.getFoto())
+                .load(ApiClient.URLBASE + "cargadas/" + mActual.getFoto())
                 .placeholder(R.drawable.ic_launcher_foreground)
                 .into(holder.iMascotaCard);
 

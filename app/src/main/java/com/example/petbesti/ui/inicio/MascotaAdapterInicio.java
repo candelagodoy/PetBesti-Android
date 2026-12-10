@@ -44,7 +44,7 @@ public class MascotaAdapterInicio extends RecyclerView.Adapter<MascotaAdapterIni
         holder.tvAtributos.setText(mActual.getEspecie() + " • " + mActual.getTamanio());
 
         Glide.with(context)
-                .load(ApiClient.URLBASE + mActual.getFoto())
+                .load(ApiClient.URLBASE + "cargadas/"+ mActual.getFoto())
                 //.placeholder(R.drawable.inmuebles)//puedo dejar una imagen por defecto
                 //.error("null");//puedo colocar lo que quiero que aparezca cuando no se encontro la imagen
                 .into(holder.ivMascota);

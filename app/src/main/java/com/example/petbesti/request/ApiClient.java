@@ -4,7 +4,10 @@ import android.content.Context;
 import android.content.SharedPreferences;
 
 import com.example.petbesti.model.Mascota;
+import com.example.petbesti.model.MascotaTransitada;
 import com.example.petbesti.model.Resumen;
+import com.example.petbesti.model.SolicitudAdopcion;
+import com.example.petbesti.model.SolicitudTransito;
 import com.example.petbesti.model.Usuario;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -14,6 +17,7 @@ import java.util.Map;
 
 import okhttp3.MultipartBody;
 import okhttp3.RequestBody;
+import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
@@ -67,8 +71,26 @@ public class ApiClient {
         return 0;
     }
 
+    public static String formatearFecha(String fechaIso){
+        if (fechaIso == null || fechaIso.isEmpty()) return "";
+        try {
+            java.text.SimpleDateFormat inputFormat = new java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", java.util.Locale.getDefault());
+            java.util.Date date = inputFormat.parse(fechaIso);
+            java.text.SimpleDateFormat outputFormat = new java.text.SimpleDateFormat("dd MMM yyyy", new java.util.Locale("es", "ES"));
+            return outputFormat.format(date);
+        } catch (Exception e) {
+            if (fechaIso.contains("T")) {
+                return fechaIso.split("T")[0];
+            }
+            return fechaIso;
+        }
+    }
+
     public static PetBestiService getApiPetBesti(){
-        Gson gson = new GsonBuilder().setLenient().create();//converte Json a objeto Java
+        Gson gson = new GsonBuilder()
+                .setDateFormat("yyyy-MM-dd'T'HH:mm:ss")//para parsear las fechas
+                .setLenient()
+                .create();//converte Json a objeto Java
         Retrofit retrofit = new Retrofit.Builder()
                 .baseUrl(URLBASE)
                 .addConverterFactory(ScalarsConverterFactory.create())
@@ -96,11 +118,25 @@ public class ApiClient {
          @GET("api/Mascotas/buscarPorId/{id}")
          Call<Mascota> buscarPorId(@Header("Authorization") String token, @Path("id") int idMascota);
 
+         //@Multipart
+         //@POST("api/Mascotas/cargarMascota")
+         //Call<Mascota> cargarMascota(@Header("Authorization") String token,
+         //                            @Part MultipartBody.Part imagen,
+         //                            @Part("mascota") RequestBody mascota);
+
          @Multipart
          @POST("api/Mascotas/cargarMascota")
-         Call<Mascota> cargarMascota(@Header("Authorization") String token,
-                                     @Part MultipartBody.Part imagen,
-                                     @Part("mascota") RequestBody mascota);
+         Call<Mascota> cargarMascota(
+                 @Header("Authorization") String token,
+                 @Part MultipartBody.Part fotoFile,           // Clave "FotoFile"
+                 @Part("Nombre") RequestBody nombre,
+                 @Part("Especie") RequestBody especie,
+                 @Part("Raza") RequestBody raza,
+                 @Part("Edad") RequestBody edad,
+                 @Part("Tamanio") RequestBody tamanio,
+                 @Part("Descripcion") RequestBody descripcion,
+                 @Part("UnidadEdad") RequestBody unidadEdad
+         );
 
          @PUT("api/Usuarios/actualizar")
          Call<Usuario>actualizarUsuario(@Header("Authorization") String token,
@@ -109,6 +145,23 @@ public class ApiClient {
 
          @PUT("api/Usuarios/actualizarClave")
          Call<Void> actualizarClave(@Header("Authorization") String token, @Body Map<String, String> body);
+
+         @GET("api/SolicitudesAdopcion/mascotasAdoptadas")
+         Call<List<Mascota>> mascotasAdoptadas(@Header("Authorization") String token);
+
+         @GET("api/SolicitudesTransito/mascotasTransitadas")
+         Call<List<MascotaTransitada>> mascotasTransitadas(@Header("Authorization") String token);
+
+         @POST("api/Usuarios/register")
+         Call<String> registrar(@Body Usuario u);
+
+         @POST("api/SolicitudesAdopcion/cargarSolicitud")
+         Call<SolicitudAdopcion> solicitarAdopcion(@Header("Authorization") String token,
+                                                   @Body SolicitudAdopcion solicitud);
+
+         @POST("api/SolicitudesTransito/cargarSolicitud")
+         Call<SolicitudTransito> solicitarTransito(@Header("Authorization") String token,
+                                                   @Body SolicitudTransito solicitud);
 
      }
 }

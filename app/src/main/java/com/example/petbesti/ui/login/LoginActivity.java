@@ -12,6 +12,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.Navigation;
 
 import com.example.petbesti.R;
 import com.example.petbesti.databinding.ActivityLoginBinding;
@@ -57,6 +58,16 @@ public class LoginActivity extends AppCompatActivity {
                 vModel.login(usuario, clave);
             }
         });
+
+        binding.btRegistrarse.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                getSupportFragmentManager().beginTransaction()
+                        .replace(R.id.fragment_container, new RegistroFragment())
+                        .addToBackStack(null)
+                        .commit();            }
+        });
+
 
         setContentView(binding.getRoot());
 

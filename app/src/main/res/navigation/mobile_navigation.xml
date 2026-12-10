@@ -79,6 +79,15 @@
         android:id="@+id/misSolicitudesFragment"
         android:name="com.example.petbesti.ui.inicio.MisSolicitudesFragment"
         android:label="Mis solicitudes"
-        tools:layout="@layout/fragment_mis_solicitudes" />
+        tools:layout="@layout/fragment_mis_solicitudes" >
+        <action
+            android:id="@+id/action_misSolicitudesFragment_to_nav_inicio"
+            app:destination="@id/nav_inicio" />
+    </fragment>
+    <fragment
+        android:id="@+id/registroFragment"
+        android:name="com.example.petbesti.ui.login.RegistroFragment"
+        android:label="fragment_registro"
+        tools:layout="@layout/fragment_registro" />
 
 </navigation>

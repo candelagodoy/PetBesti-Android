@@ -1,3 +1,14 @@
 <resources>
     <string name="app_name">PetBesti</string>
+    <string name="para_siempre">PARA SIEMPRE</string>
+    <string name="mis_adopciones">Mis adopciones</string>
+    <string name="img_mascota_adopcion">Imagen de la mascota adoptada</string>
+    <string name="favorito">Favorito</string>
+    <string name="estado_confirmada">CONFIRMADA</string>
+
+    <string name="historial">HISTORIAL</string>
+    <string name="mis_transitos">Mis tránsitos</string>
+    <string name="img_mascota_transito">Imagen de la mascota en tránsito</string>
+    <string name="estado_activo">ACTIVO</string>
+    <string name="estado_finalizado">FINALIZADO</string>
 </resources>

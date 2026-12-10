@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardTransito"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="14dp"
+    app:cardBackgroundColor="@color/card_background"
+    app:cardCornerRadius="24dp"
+    app:cardElevation="0dp"
+    app:strokeWidth="0dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <!-- Imagen Circular de la Mascota -->
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/ivMascotaTransito"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:contentDescription="@string/img_mascota_transito"
+            android:scaleType="centerCrop"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full"
+            tools:src="@tools:sample/avatars" />
+
+        <!-- Insignia de Estado (Arriba a la Derecha) -->
+        <TextView
+            android:id="@+id/tvEstadoTransito"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_status_confirmada"
+            android:letterSpacing="0.05"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="4dp"
+            android:textColor="#3D7D5D"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="ACTIVO" />
+
+        <!-- Información central -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="12dp"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/tvEstadoTransito"
+            app:layout_constraintStart_toEndOf="@+id/ivMascotaTransito"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <!-- Nombre de la Mascota -->
+            <TextView
+                android:id="@+id/tvNombreTransito"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="serif"
+                android:textColor="@color/app_foreground"
+                android:textSize="20sp"
+                android:textStyle="italic"
+                tools:text="Pipo" />
+
+            <!-- Rango de Fechas -->
+            <TextView
+                android:id="@+id/tvFechasTransito"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="@color/muted_foreground"
+                android:textSize="13sp"
+                tools:text="12 May 2026 → 28 Jun 2026" />
+
+            <!-- Subtítulo de Raza y Ciudad -->
+            <TextView
+                android:id="@+id/tvDetallesTransito"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="@color/muted_foreground"
+                android:textSize="12sp"
+                tools:text="Mestizo terrier • Bilbao" />
+
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</com.google.android.material.card.MaterialCardView>

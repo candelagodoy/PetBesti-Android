@@ -363,7 +363,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:gravity="center"
-            android:textColor="@color/accent_terracota"
+            android:textColor="#D32F2F"
             android:textSize="14sp"
             android:textStyle="bold"
             android:visibility="gone"
@@ -373,24 +373,49 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/etDescripcionMascota" />
 
-        <!-- Botón Publicar -->
-        <Button
-            android:id="@+id/btnPublicar"
+        <!-- Layout contenedor de botones inferiores -->
+        <LinearLayout
+            android:id="@+id/llBotonesAccion"
             android:layout_width="0dp"
-            android:layout_height="52dp"
+            android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:layout_marginBottom="24dp"
-            android:background="@drawable/bg_button_primary"
-            android:text="Publicar"
-            android:textAllCaps="false"
-            android:textColor="@color/white"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            app:backgroundTint="@null"
+            android:orientation="horizontal"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvMensaje" />
+            app:layout_constraintTop_toBottomOf="@+id/tvMensaje">
+
+            <!-- Botón Secundario: Volver al listado (Oculto por defecto) -->
+            <Button
+                android:id="@+id/btnVolverListado"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_button_secondary"
+                android:text="Volver al listado"
+                android:textAllCaps="false"
+                android:textColor="@color/app_foreground"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:visibility="gone"
+                app:backgroundTint="@null" />
+
+            <!-- Botón Principal: Publicar / Cargar Otra -->
+            <Button
+                android:id="@+id/btnPublicar"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_button_primary"
+                android:text="Publicar"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:backgroundTint="@null" />
+        </LinearLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.core.widget.NestedScrollView>

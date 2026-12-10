@@ -7,4 +7,13 @@
     </style>
 
     <style name="Theme.PetBesti" parent="Base.Theme.PetBesti" />
+
+    <!-- Estilo para selector de fecha en ventana emergente y texto reducido -->
+    <style name="CustomMaterialCalendar" parent="ThemeOverlay.Material3.MaterialCalendar">
+        <item name="materialCalendarHeaderTitle">@style/CustomCalendarHeaderTitle</item>
+    </style>
+
+    <style name="CustomCalendarHeaderTitle" parent="Widget.Material3.MaterialCalendar.HeaderTitle">
+        <item name="android:textSize">14sp</item>
+    </style>
 </resources>

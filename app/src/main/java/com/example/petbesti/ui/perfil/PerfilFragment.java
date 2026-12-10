@@ -37,13 +37,19 @@ public class PerfilFragment extends Fragment {
         mViewModel.getMUsuario().observe(getViewLifecycleOwner(), usuario -> {
             if (usuario != null) {
                 binding.tvNombrePerfil.setText((usuario.getNombre() + " " + usuario.getApellido()).trim());
+
+                if (usuario.getNombre() != null && !usuario.getNombre().trim().isEmpty()) {
+                    binding.tvInicialPerfil.setText(String.valueOf(usuario.getNombre().trim().charAt(0)).toUpperCase());
+                } else {
+                    binding.tvInicialPerfil.setText("");
+                }
+
                 binding.etNombre.setText(usuario.getNombre());
                 binding.etApellido.setText(usuario.getApellido());
                 binding.etCorreoElectronico.setText(usuario.getEmail());
                 binding.etTelefono.setText(usuario.getTelefono());
                 binding.etDireccion.setText(usuario.getDireccion());
                 binding.etSobreMi.setText(usuario.getSobreMi());
-
             }
         });
 

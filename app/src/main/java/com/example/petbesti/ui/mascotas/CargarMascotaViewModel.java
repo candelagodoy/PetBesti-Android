@@ -34,6 +34,7 @@ import retrofit2.Response;
 public class CargarMascotaViewModel extends AndroidViewModel {
     private MutableLiveData<Uri> mUri = new MutableLiveData<>();
     private MutableLiveData<String> mMensaje = new MutableLiveData<>();
+    private MutableLiveData<Boolean> mExito = new MutableLiveData<>();
     public CargarMascotaViewModel(@NonNull Application application) {
         super(application);
     }
@@ -46,6 +47,8 @@ public class CargarMascotaViewModel extends AndroidViewModel {
         return mMensaje;
     }
 
+    public LiveData<Boolean> getMExito(){ return mExito;}
+
     public void recibirFoto(ActivityResult result){
         if(result.getResultCode() == RESULT_OK){//Si se seleccionó una imagen
             Intent data = result.getData();
@@ -53,6 +56,10 @@ public class CargarMascotaViewModel extends AndroidViewModel {
             Log.d("URI", uri.toString());
             mUri.setValue(uri);
         }
+    }
+    public void resetExito() {
+        mExito.setValue(false);
+        mUri.setValue(null);
     }
 
     private byte [] transformarImagen (){//para convertir la imagen en array de bytes
@@ -69,13 +76,15 @@ public class CargarMascotaViewModel extends AndroidViewModel {
         }
     }
 
+
     public void cargarMacota(String nombre, String especie, String raza, String edad,
-                             String tamanio, String descripcion){
+                             String tamanio, String descripcion, String unidadEdad){
         int edadPars;
-        mMensaje.postValue("");
+        mMensaje.setValue("");
+        mExito.postValue(false);
         try{
             edadPars = Integer.parseInt(edad);
-            if(nombre.isBlank() || especie.isBlank() || raza.isBlank() || edad.isBlank() || tamanio.isBlank() || descripcion.isBlank()){
+            if(nombre.isBlank() || especie.isBlank() || raza.isBlank() || edad.isBlank() || tamanio.isBlank() || descripcion.isBlank() || unidadEdad.isBlank()){
                 mMensaje.postValue("Debes llenar todos los campos");
                 return;
             }
@@ -91,43 +100,61 @@ public class CargarMascotaViewModel extends AndroidViewModel {
             mascota.setEdad(edadPars);
             mascota.setTamanio(tamanio);
             mascota.setDescripcion(descripcion);
+            mascota.setUnidadEdad(unidadEdad);
             mascota.setIdUsuario(ApiClient.obtenerIdUsuario(getApplication()));
 
             byte [] foto = transformarImagen();
-            String mascotaJson = new Gson().toJson(mascota);
-            RequestBody mascotaBody = RequestBody.create(MediaType.parse(
-                    "application/json; charset=utf-8"), mascotaJson);
             RequestBody requestFile = RequestBody.create(MediaType.parse("image/jpeg"),
                     foto);
 
             //armando multipart
-            MultipartBody.Part imagenPart = MultipartBody.Part.createFormData("image",
+            MultipartBody.Part imagenPart = MultipartBody.Part.createFormData("FotoFile",
                     "foto.jpg", requestFile);
+
+            //String mascotaJson = new Gson().toJson(mascota);
+            //RequestBody mascotaBody = RequestBody.create(MediaType.parse(
+                    //"application/json; charset=utf-8"), mascotaJson);
+
+            // 2. Preparar los RequestBody de cada campo de texto
+            MediaType textType = MediaType.parse("text/plain");
+            RequestBody nombrePart = RequestBody.create(textType, nombre);
+            RequestBody especiePart = RequestBody.create(textType, especie);
+            RequestBody razaPart = RequestBody.create(textType, raza);
+            RequestBody edadPart = RequestBody.create(textType, edad);
+            RequestBody tamanioPart = RequestBody.create(textType, tamanio);
+            RequestBody descripcionPart = RequestBody.create(textType, descripcion);
+            RequestBody unidadEdadPart = RequestBody.create(textType, unidadEdad);
 
             ApiClient.PetBestiService petBestiService = ApiClient.getApiPetBesti();
             String token = ApiClient.leerToken(getApplication());
             Call<Mascota> call = petBestiService.cargarMascota("Bearer " + token, imagenPart,
-                    mascotaBody);
+                    nombrePart, especiePart, razaPart, edadPart, tamanioPart, descripcionPart, unidadEdadPart);
             call.enqueue(new Callback<Mascota>(){
 
                 @Override
                 public void onResponse(Call<Mascota> call, Response<Mascota> response) {
                     if (response.isSuccessful()){
                         mMensaje.postValue("Mascota cargada correctamente, espere a que se apruebe");
+                        mExito.postValue(true);
                     }else{
                         mMensaje.postValue("Error al cargar la mascota");
+                        mExito.postValue(false);
                     }
                 }
 
                 @Override
                 public void onFailure(Call<Mascota> call, Throwable t) {
                     mMensaje.postValue("Error en el servidor");
+                    mExito.postValue(false);
+
                 }
             });
 
         }catch (NumberFormatException nfe){
             mMensaje.setValue("Debes ingresar una edad válida");
         }
+
+
 
     }
 

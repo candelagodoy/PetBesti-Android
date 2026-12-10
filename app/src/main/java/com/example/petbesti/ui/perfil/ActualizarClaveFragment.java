@@ -31,6 +31,10 @@ public class ActualizarClaveFragment extends Fragment {
         mViewModel = new ViewModelProvider(this).get(ActualizarClaveViewModel.class);
         binding = FragmentActualizarClaveBinding.inflate(inflater, container, false);
 
+        View.OnClickListener volverListener = v -> requireActivity().getOnBackPressedDispatcher().onBackPressed();
+        binding.btnVolver.setOnClickListener(volverListener);
+        binding.cardVolver.setOnClickListener(volverListener);
+
         mViewModel.getMMensaje().observe(getViewLifecycleOwner(), mensaje -> {
             binding.tvMensajeClave.setText(mensaje);
         });

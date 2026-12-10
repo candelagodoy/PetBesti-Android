@@ -30,11 +30,19 @@ public class CargarMascotaFragment extends Fragment {
     private FragmentCargarMascotaBinding binding;
     private ActivityResultLauncher<Intent> arl;
     private Intent intent;
+    private boolean esExito = false;
 
 
     public static CargarMascotaFragment newInstance() {
         return new CargarMascotaFragment();
     }
+
+    @Override
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        abrirGaleria();
+    }
+
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
@@ -43,6 +51,11 @@ public class CargarMascotaFragment extends Fragment {
         binding = FragmentCargarMascotaBinding.inflate(inflater, container, false);
 
         abrirGaleria();
+
+        View.OnClickListener volverListener = v -> requireActivity().getOnBackPressedDispatcher().onBackPressed();
+        binding.btnVolver.setOnClickListener(volverListener);
+        binding.cardVolver.setOnClickListener(volverListener);
+
 
         binding.btnAgregarFoto.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -54,7 +67,13 @@ public class CargarMascotaFragment extends Fragment {
         mViewModel.getMensaje().observe(getViewLifecycleOwner(), new Observer<String>() {
             @Override
             public void onChanged(String s) {
-                binding.tvMensaje.setText(s);
+                if (s != null && !s.isBlank()) {
+                    binding.tvMensaje.setText(s);
+                    binding.tvMensaje.setVisibility(View.VISIBLE);
+                } else {
+                    binding.tvMensaje.setText("");
+                    binding.tvMensaje.setVisibility(View.GONE);
+                }
             }
         });
 
@@ -63,6 +82,20 @@ public class CargarMascotaFragment extends Fragment {
             public void onChanged(Uri uri) {
                 binding.iMascota.setImageURI(uri);//al image view le paso la uri, una vez elegida la foto,
                 // el vm se la envia al mutable y se ve en la vista
+                binding.iMascota.setVisibility(View.VISIBLE);
+            }
+        });
+
+        mViewModel.getMExito().observe(getViewLifecycleOwner(), new Observer<Boolean>() {
+            @Override
+                public void onChanged(Boolean aBoolean) {
+                if (aBoolean != null && aBoolean) {
+                    esExito = true;
+                    setFormularioHabilitado(false);
+                    binding.btnPublicar.setText("Cargar otra");
+                    binding.btnPublicar.setEnabled(true);
+                    binding.btnVolverListado.setVisibility(View.VISIBLE);
+                }
             }
         });
 
@@ -70,16 +103,29 @@ public class CargarMascotaFragment extends Fragment {
 
             @Override
             public void onClick(View v) {
-                mViewModel.cargarMacota(binding
-                        .etNombreMascota.getText().toString(),
-                        binding.etTipoMascota.getText().toString(),
-                        binding.etRazaMascota.getText().toString(),
-                        binding.etEdadMascota.getText().toString(),
-                        binding.etTamanioMascota.getText().toString(),
-                        binding.etDescripcionMascota.getText().toString()
-                );
+                if (esExito) {
+                    esExito = false;
+                    limpiarFormulario();
+                    setFormularioHabilitado(true);
+                    binding.btnVolverListado.setVisibility(View.GONE);
+                    binding.btnPublicar.setText("Publicar");
+                    mViewModel.resetExito();
+                } else {
+                    mViewModel.cargarMacota(
+                            binding.etNombreMascota.getText().toString(),
+                            binding.etTipoMascota.getText().toString(),
+                            binding.etRazaMascota.getText().toString(),
+                            binding.etEdadMascota.getText().toString(),
+                            binding.etTamanioMascota.getText().toString(),
+                            binding.etDescripcionMascota.getText().toString(),
+                            binding.spUnidadEdadMascota.getSelectedItem().toString()
+                    );
+                }
             }
         });
+        binding.btnVolverListado.setOnClickListener(v ->
+                requireActivity().getOnBackPressedDispatcher().onBackPressed()
+        );
 
         return binding.getRoot();
     }
@@ -91,12 +137,50 @@ public class CargarMascotaFragment extends Fragment {
         // TODO: Use the ViewModel
     }
 
-    private void abrirGaleria(){
+    private void setFormularioHabilitado(boolean habilitado) {
+        // Si está habilitado usa 1.0 (100% visible), si no usa 0.5 (semi-transparente/atenuado)
+        float alpha = habilitado ? 1.0f : 0.5f;
+
+        binding.etNombreMascota.setEnabled(habilitado);
+        binding.etNombreMascota.setAlpha(alpha);
+
+        binding.etTipoMascota.setEnabled(habilitado);
+        binding.etTipoMascota.setAlpha(alpha);
+
+        binding.etRazaMascota.setEnabled(habilitado);
+        binding.etRazaMascota.setAlpha(alpha);
+
+        binding.etEdadMascota.setEnabled(habilitado);
+        binding.etEdadMascota.setAlpha(alpha);
+        binding.llEdadContainer.setAlpha(alpha);
+
+        binding.etTamanioMascota.setEnabled(habilitado);
+        binding.etTamanioMascota.setAlpha(alpha);
+
+        binding.etDescripcionMascota.setEnabled(habilitado);
+        binding.etDescripcionMascota.setAlpha(alpha);
+
+        binding.cardAgregarFoto.setEnabled(habilitado);
+        binding.cardAgregarFoto.setAlpha(alpha);
+    }
+
+    private void limpiarFormulario() {
+        binding.etNombreMascota.setText("");
+        binding.etTipoMascota.setText("");
+        binding.etRazaMascota.setText("");
+        binding.etEdadMascota.setText("");
+        binding.etTamanioMascota.setText("");
+        binding.etDescripcionMascota.setText("");
+        binding.spUnidadEdadMascota.setSelection(0);
+        binding.tvMensaje.setText("");
+        binding.tvMensaje.setVisibility(View.GONE);
+    }
+    private void abrirGaleria() {
         intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);//es para abrir la galeria
         arl = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), new ActivityResultCallback<ActivityResult>() {
             @Override
             public void onActivityResult(ActivityResult o) {
-                Log.d("agregar mascotaa", "resultado");
+                Log.d("agregar mascota", "resultado");
                 mViewModel.recibirFoto(o);
             }
         });
@@ -104,3 +188,4 @@ public class CargarMascotaFragment extends Fragment {
     }
 
 }
+

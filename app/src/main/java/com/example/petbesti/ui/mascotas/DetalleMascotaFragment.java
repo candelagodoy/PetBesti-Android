@@ -1,5 +1,6 @@
 package com.example.petbesti.ui.mascotas;
 
+import android.app.AlertDialog;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -10,11 +11,11 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.navigation.Navigation;
 
 import com.bumptech.glide.Glide;
 import com.example.petbesti.R;
 import com.example.petbesti.databinding.FragmentDetalleMascotaBinding;
+import com.example.petbesti.model.EstadoMascota;
 import com.example.petbesti.model.Mascota;
 import com.example.petbesti.request.ApiClient;
 
@@ -31,6 +32,68 @@ public class DetalleMascotaFragment extends Fragment {
         mViewModel = new ViewModelProvider(this).get(DetalleMascotaViewModel.class);
         binding = FragmentDetalleMascotaBinding.inflate(inflater, container, false);
 
+        View.OnClickListener volverListener = v -> requireActivity().getOnBackPressedDispatcher().onBackPressed();
+        binding.btnVolver.setOnClickListener(volverListener);
+        binding.cardVolver.setOnClickListener(volverListener);
+
+        mViewModel.getMostrarBotonAdopcion().observe(getViewLifecycleOwner(), visible -> {
+            binding.btnSolicitarAdopcion.setVisibility(visible ? View.VISIBLE : View.GONE);
+        });
+        mViewModel.getMostrarBotonTransito().observe(getViewLifecycleOwner(), visible -> {
+            binding.btnSolicitarTransito.setVisibility(visible ? View.VISIBLE : View.GONE);
+        });
+
+        mViewModel.getMensaje().observe(getViewLifecycleOwner(), new Observer<String>() {
+            @Override
+            public void onChanged(String s) {
+                if (s != null && !s.isEmpty()) {
+                    binding.tvMensajeDetalle.setText(s);
+                    binding.tvMensajeDetalle.setVisibility(View.VISIBLE);
+                } else {
+                    binding.tvMensajeDetalle.setVisibility(View.GONE);
+                }
+            }
+        });
+        binding.btnSolicitarAdopcion.setOnClickListener(v -> {
+            new AlertDialog.Builder(requireContext())
+                    .setTitle("Solicitud de Adopcion")
+                    .setMessage("¿Estás seguro de que deseas enviar una solicitud de adopción?")
+                    .setPositiveButton("Enviar", (dialog, which) -> {mViewModel.enviarSolicitudAdopcion();})
+                    .setNegativeButton("Cancelar", null)
+                    .show();
+        });
+
+        binding.btnSolicitarTransito.setOnClickListener(v -> {
+            com.google.android.material.datepicker.MaterialDatePicker<androidx.core.util.Pair<Long, Long>> dateRangePicker =
+                    com.google.android.material.datepicker.MaterialDatePicker.Builder.dateRangePicker()
+                            // 🔹 ESTA LÍNEA HACE QUE SEA UN CUADRO PEQUEÑO FLOTANTE (NO PANTALLA COMPLETA)
+                            .setTheme(R.style.CustomMaterialCalendar)
+                            .setTitleText("Selecciona el rango de tránsito")
+                            .build();
+
+            dateRangePicker.addOnPositiveButtonClickListener(selection -> {
+                Long inicioMillis = selection.first;
+                Long finMillis = selection.second;
+
+                java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault());
+                String fechaInicio = sdf.format(new java.util.Date(inicioMillis));
+                String fechaFin = sdf.format(new java.util.Date(finMillis));
+
+                // Diálogo de confirmación
+                new AlertDialog.Builder(requireContext())
+                        .setTitle("Confirmar Solicitud de Tránsito")
+                        .setMessage("¿Deseas enviar la solicitud de tránsito desde el " + fechaInicio + " hasta el " + fechaFin + "?")
+                        .setPositiveButton("Enviar", (dialog, which) -> {
+                            mViewModel.enviarSolicitudTransito(fechaInicio, fechaFin);
+                        })
+                        .setNegativeButton("Cancelar", null)
+                        .show();
+            });
+
+            dateRangePicker.show(getParentFragmentManager(), "DATE_RANGE_PICKER");
+        });
+
+
         mViewModel.getMMascota().observe(getViewLifecycleOwner(), new Observer<Mascota>() {
             @Override
             public void onChanged(Mascota mascota) {
@@ -41,9 +104,9 @@ public class DetalleMascotaFragment extends Fragment {
                     binding.tvDescripcionDetalle.setText(mascota.getDescripcion());
                     binding.tvTipo.setText(mascota.getEspecie());
                     binding.tvTamanio.setText(mascota.getTamanio());
-                    binding.tvFechaIngreso.setText(mascota.getFechaPublicacion());
+                    binding.tvFechaIngreso.setText(ApiClient.formatearFecha(mascota.getFechaPublicacion()));
                     Glide.with(DetalleMascotaFragment.this)
-                            .load(ApiClient.URLBASE + mascota.getFoto())
+                            .load(ApiClient.URLBASE + "cargadas/" + mascota.getFoto())
                             .placeholder(R.drawable.ic_launcher_foreground)//foto defecto
                             .error("null")
                             .into(binding.ivFotoDetalle);
@@ -53,8 +116,6 @@ public class DetalleMascotaFragment extends Fragment {
         });
 
         mViewModel.recibirMascota(getArguments());
-
-        binding.btnVolver.setOnClickListener(v -> Navigation.findNavController(v).navigateUp());
 
         return binding.getRoot();
     }
@@ -66,4 +127,5 @@ public class DetalleMascotaFragment extends Fragment {
         mViewModel = new ViewModelProvider(this).get(DetalleMascotaViewModel.class);
         // TODO: Use the ViewModel
     }
+
 }
