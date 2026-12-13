@@ -15,7 +15,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <!-- Imagen de la Mascota -->
         <ImageView
             android:id="@+id/ivMascotaAdopcion"
             android:layout_width="match_parent"
@@ -27,7 +26,6 @@
             app:layout_constraintTop_toTopOf="parent"
             tools:src="@tools:sample/backgrounds/scenic" />
 
-        <!-- Botón Icono Me Gusta / Corazón -->
         <ImageView
             android:id="@+id/ivHeartIcon"
             android:layout_width="40dp"
@@ -41,7 +39,6 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- Sección de Información (Debajo de la imagen) -->
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/layoutInfo"
             android:layout_width="match_parent"
@@ -53,7 +50,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/ivMascotaAdopcion">
 
-            <!-- Nombre de la Mascota -->
             <TextView
                 android:id="@+id/tvNombreAdopcion"
                 android:layout_width="0dp"
@@ -68,7 +64,6 @@
                 app:layout_constraintTop_toTopOf="parent"
                 tools:text="Toby" />
 
-            <!-- Insignia de Estado -->
             <TextView
                 android:id="@+id/tvEstadoAdopcion"
                 android:layout_width="wrap_content"
@@ -85,7 +80,6 @@
                 app:layout_constraintTop_toTopOf="@+id/tvNombreAdopcion"
                 tools:text="CONFIRMADA" />
 
-            <!-- Subtítulo con Raza / Detalle / Fecha -->
             <TextView
                 android:id="@+id/tvDetallesAdopcion"
                 android:layout_width="0dp"

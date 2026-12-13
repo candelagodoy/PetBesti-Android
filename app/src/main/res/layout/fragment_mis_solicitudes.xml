@@ -8,17 +8,27 @@
     android:padding="16dp"
     tools:context=".ui.inicio.MisSolicitudesFragment">
 
-    <!-- Header: Botón Atrás + Título -->
-    <ImageButton
-        android:id="@+id/btnBack"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:background="@drawable/bg_circle_white"
-        android:contentDescription="Volver"
-        android:padding="10dp"
-        android:src="@drawable/ic_back"
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardVolver"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        app:cardBackgroundColor="@color/card_background"
+        app:cardCornerRadius="22dp"
+        app:cardElevation="0dp"
+        app:strokeColor="#E0DCD4"
+        android:layout_marginTop="52dp"
+        app:strokeWidth="1dp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/btnBack"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_gravity="center"
+            android:contentDescription="Volver"
+            android:src="@drawable/ic_atras" />
+    </com.google.android.material.card.MaterialCardView>
 
     <TextView
         android:id="@+id/tvTitulo"
@@ -30,11 +40,10 @@
         android:textColor="@color/app_foreground"
         android:textSize="24sp"
         android:textStyle="italic"
-        app:layout_constraintBottom_toBottomOf="@+id/btnBack"
-        app:layout_constraintStart_toEndOf="@+id/btnBack"
-        app:layout_constraintTop_toTopOf="@+id/btnBack" />
+        app:layout_constraintBottom_toBottomOf="@+id/cardVolver"
+        app:layout_constraintStart_toEndOf="@+id/cardVolver"
+        app:layout_constraintTop_toTopOf="@+id/cardVolver" />
 
-    <!-- Selector Superior (Adopción / Tránsito) -->
     <com.google.android.material.button.MaterialButtonToggleGroup
         android:id="@+id/toggleGroupSolicitudes"
         android:layout_width="match_parent"
@@ -79,7 +88,6 @@
 
     </com.google.android.material.button.MaterialButtonToggleGroup>
 
-    <!-- RecyclerView para la lista de solicitudes -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvSolicitudes"
         android:layout_width="match_parent"
@@ -91,5 +99,21 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/toggleGroupSolicitudes"
         tools:listitem="@layout/item_solicitud" />
+
+    <TextView
+        android:id="@+id/tvMensaje"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:padding="16dp"
+        android:textColor="@color/muted_foreground"
+        android:textSize="16sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/toggleGroupSolicitudes"
+        tools:text="No hay solicitudes disponibles"
+        tools:visibility="visible" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

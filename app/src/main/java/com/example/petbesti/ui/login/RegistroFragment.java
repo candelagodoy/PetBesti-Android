@@ -9,6 +9,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.navigation.Navigation;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 
@@ -29,7 +30,11 @@ public class RegistroFragment extends Fragment {
         binding = FragmentRegistroBinding.inflate(inflater, container, false);
         mViewModel = new ViewModelProvider(this).get(RegistroViewModel.class);
 
-        View.OnClickListener volverListener = v -> requireActivity().getOnBackPressedDispatcher().onBackPressed();
+        View.OnClickListener volverListener = v -> {
+            if (!Navigation.findNavController(v).navigateUp()) {
+                requireActivity().getOnBackPressedDispatcher().onBackPressed();
+            }
+        };
 
         binding.btnVolver.setOnClickListener(volverListener);
         binding.cardVolver.setOnClickListener(volverListener);

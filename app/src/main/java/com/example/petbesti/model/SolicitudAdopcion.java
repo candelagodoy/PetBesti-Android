@@ -4,92 +4,95 @@ import java.io.Serializable;
 import java.util.Date;
 
 public class SolicitudAdopcion implements Serializable {
-    private int IdAdopcion;
-    private int IdUsuario;
-    private Usuario Usuario;
-    private int IdMascota;
-    private Mascota Mascota;
-    private int IdEstado;
-    private EstadoAdopcion EstadoAdopcion;
-    private Date FechaSolicitud;
+    private int idAdopcion;
+    private int idUsuario;
+    private Usuario usuario;
+    private int idMascota;
+    private Mascota mascota;
+    private int idEstado;
+    private EstadoAdopcion estadoAdopcion;
+    private String fechaSolicitud;
 
     public SolicitudAdopcion() {
 
     }
 
-    public SolicitudAdopcion(int IdAdopcion, int IdUsuario, Usuario Usuario, int IdMascota, Mascota Mascota, int IdEstado, EstadoAdopcion EstadoAdopcion, Date FechaSolicitud) {
-        this.IdAdopcion = IdAdopcion;
-        this.IdUsuario = IdUsuario;
-        this.Usuario = Usuario;
-        this.IdMascota = IdMascota;
-        this.Mascota = Mascota;
-        this.IdEstado = IdEstado;
-        this.EstadoAdopcion = EstadoAdopcion;
-        this.FechaSolicitud = FechaSolicitud;
+    public SolicitudAdopcion(int idAdopcion, int idUsuario, Usuario usuario, int idMascota, Mascota mascota, int idEstado, EstadoAdopcion estadoAdopcion, String fechaSolicitud) {
+        this.idAdopcion = idAdopcion;
+        this.idUsuario = idUsuario;
+        this.usuario = usuario;
+        this.idMascota = idMascota;
+        this.mascota = mascota;
+        this.idEstado = idEstado;
+        this.estadoAdopcion = estadoAdopcion;
+        this.fechaSolicitud = fechaSolicitud;
     }
 
     public int getIdAdopcion() {
-        return IdAdopcion;
+        return idAdopcion;
     }
 
-    public void setIdAdopcion(int IdAdopcion) {
-        this.IdAdopcion = IdAdopcion;
+    public void setIdAdopcion(int idAdopcion) {
+        this.idAdopcion = idAdopcion;
     }
 
     public int getIdUsuario() {
-        return IdUsuario;
+        return idUsuario;
     }
 
-    public void setIdUsuario(int IdUsuario) {
-        this.IdUsuario = IdUsuario;
+    public void setIdUsuario(int idUsuario) {
+        this.idUsuario = idUsuario;
     }
 
     public Usuario getUsuario() {
-        return Usuario;
+        return usuario;
     }
 
-    public void setUsuario(Usuario Usuario) {
-        this.Usuario = Usuario;
+    public void setUsuario(Usuario usuario) {
+        this.usuario = usuario;
     }
 
     public int getIdMascota() {
-        return IdMascota;
+        return idMascota;
     }
 
-    public void setIdMascota(int IdMascota) {
-        this.IdMascota = IdMascota;
+    public void setIdMascota(int idMascota) {
+        this.idMascota = idMascota;
     }
 
     public Mascota getMascota() {
-        return Mascota;
+        return mascota;
     }
 
-    public void setMascota(Mascota Mascota) {
-        this.Mascota = Mascota;
+    public void setMascota(Mascota mascota) {
+        this.mascota = mascota;
     }
 
     public int getIdEstado() {
-        return IdEstado;
+        return idEstado;
     }
 
-    public void setIdEstado(int IdEstado) {
-        this.IdEstado = IdEstado;
+    public void setIdEstado(int idEstado) {
+        this.idEstado = idEstado;
     }
 
     public EstadoAdopcion getEstadoAdopcion() {
-        return EstadoAdopcion;
+        return estadoAdopcion;
     }
 
-    public void setEstadoAdopcion(EstadoAdopcion EstadoAdopcion) {
-        this.EstadoAdopcion = EstadoAdopcion;
+    public void setEstadoAdopcion(EstadoAdopcion estadoAdopcion) {
+        this.estadoAdopcion = estadoAdopcion;
     }
 
-    public Date getFechaSolicitud() {
-        return FechaSolicitud;
+    public String getFechaSolicitud() {
+        return fechaSolicitud;
     }
 
-    public void setFechaSolicitud(Date FechaSolicitud) {
-        this.FechaSolicitud = FechaSolicitud;
+    public void setFechaSolicitud(String fechaSolicitud) {
+        this.fechaSolicitud = fechaSolicitud;
     }
+
+
+
 
 }

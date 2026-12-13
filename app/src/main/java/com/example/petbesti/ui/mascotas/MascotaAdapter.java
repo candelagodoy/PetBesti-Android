@@ -5,11 +5,12 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.cardview.widget.CardView;
 import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -21,12 +22,29 @@ import com.example.petbesti.request.ApiClient;
 import java.util.List;
 
 public class MascotaAdapter extends RecyclerView.Adapter<MascotaAdapter.MascotaViewHolder> {
+
+    public interface OnMascotaListener {
+        void onEliminar(Mascota mascota);
+    }
+
     private List<Mascota> lista;
     private Context context;
+    private boolean esMisPublicaciones;
+    private OnMascotaListener listener;
 
     public MascotaAdapter(List<Mascota> lista, Context context) {
+        this(lista, context, false, null);
+    }
+
+    public MascotaAdapter(List<Mascota> lista, Context context, boolean esMisPublicaciones) {
+        this(lista, context, esMisPublicaciones, null);
+    }
+
+    public MascotaAdapter(List<Mascota> lista, Context context, boolean esMisPublicaciones, OnMascotaListener listener) {
         this.lista = lista;
         this.context = context;
+        this.esMisPublicaciones = esMisPublicaciones;
+        this.listener = listener;
     }
 
     @NonNull
@@ -48,15 +66,29 @@ public class MascotaAdapter extends RecyclerView.Adapter<MascotaAdapter.MascotaV
                 .placeholder(R.drawable.ic_launcher_foreground)
                 .into(holder.iMascotaCard);
 
-        holder.itemView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Bundle bundle = new Bundle();
-                // Pasamos el ID para usar el endpoint de buscarPorId en el ViewModel de detalle
-                bundle.putInt("idMascota", mActual.getIdMascota());
-                bundle.putSerializable("mascota", mActual);
-                Navigation.findNavController(v).navigate(R.id.detalleMascotaFragment, bundle);
+        if (esMisPublicaciones) {
+            holder.cbEstadoCard.setVisibility(View.VISIBLE);
+            holder.btnEditarCard.setVisibility(View.VISIBLE);
+        } else {
+            holder.cbEstadoCard.setVisibility(View.GONE);
+            holder.btnEditarCard.setVisibility(View.GONE);
+        }
+
+        holder.cbEstadoCard.setOnClickListener(v -> {
+            boolean estaChequeado = holder.cbEstadoCard.isChecked();
+            // Revertimos temporalmente para que la confirmación en el Fragment lo controle
+            holder.cbEstadoCard.setChecked(!estaChequeado);
+
+            if (listener != null) {
+                listener.onEliminar(mActual);
             }
+        });
+
+        holder.itemView.setOnClickListener(v -> {
+            Bundle bundle = new Bundle();
+            bundle.putInt("idMascota", mActual.getIdMascota());
+            bundle.putSerializable("mascota", mActual);
+            Navigation.findNavController(v).navigate(R.id.detalleMascotaFragment, bundle);
         });
     }
 
@@ -68,6 +100,8 @@ public class MascotaAdapter extends RecyclerView.Adapter<MascotaAdapter.MascotaV
     public class MascotaViewHolder extends RecyclerView.ViewHolder {
         TextView tvNombreCard, tvSubtituloCard, tvEstadoCard;
         ImageView iMascotaCard;
+        CheckBox cbEstadoCard;
+        Button btnEditarCard;
 
         public MascotaViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -75,6 +109,8 @@ public class MascotaAdapter extends RecyclerView.Adapter<MascotaAdapter.MascotaV
             tvSubtituloCard = itemView.findViewById(R.id.tvSubtituloCard);
             tvEstadoCard = itemView.findViewById(R.id.tvEstadoCard);
             iMascotaCard = itemView.findViewById(R.id.iMascotaCard);
+            cbEstadoCard = itemView.findViewById(R.id.cbEstadoCard);
+            btnEditarCard = itemView.findViewById(R.id.btnEditarCard);
         }
     }
 }

@@ -16,7 +16,6 @@
         android:layout_height="wrap_content"
         android:padding="16dp">
 
-        <!-- Imagen Circular de la Mascota -->
         <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/ivMascotaSolicitud"
             android:layout_width="64dp"
@@ -29,7 +28,6 @@
             app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full"
             tools:src="@tools:sample/avatars" />
 
-        <!-- Badge / Insignia de Estado (Arriba a la derecha) -->
         <TextView
             android:id="@+id/tvEstadoSolicitud"
             android:layout_width="wrap_content"
@@ -45,7 +43,6 @@
             app:layout_constraintTop_toTopOf="parent"
             tools:text="PENDIENTE" />
 
-        <!-- Información Central: Nombre, Raza, Fecha -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -57,7 +54,6 @@
             app:layout_constraintStart_toEndOf="@+id/ivMascotaSolicitud"
             app:layout_constraintTop_toTopOf="parent">
 
-            <!-- Nombre de la Mascota -->
             <TextView
                 android:id="@+id/tvNombreMascota"
                 android:layout_width="wrap_content"
@@ -68,7 +64,6 @@
                 android:textStyle="italic"
                 tools:text="Luna" />
 
-            <!-- Raza -->
             <TextView
                 android:id="@+id/tvRazaMascota"
                 android:layout_width="wrap_content"
@@ -78,7 +73,6 @@
                 android:textSize="13sp"
                 tools:text="Galga española" />
 
-            <!-- Contenedor Fecha (Icono calendario + Fecha) -->
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

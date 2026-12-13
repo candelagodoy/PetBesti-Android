@@ -16,7 +16,6 @@
         android:layout_height="wrap_content"
         android:padding="16dp">
 
-        <!-- Imagen Circular de la Mascota -->
         <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/ivMascotaTransito"
             android:layout_width="72dp"
@@ -29,7 +28,6 @@
             app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full"
             tools:src="@tools:sample/avatars" />
 
-        <!-- Insignia de Estado (Arriba a la Derecha) -->
         <TextView
             android:id="@+id/tvEstadoTransito"
             android:layout_width="wrap_content"
@@ -45,7 +43,6 @@
             app:layout_constraintTop_toTopOf="parent"
             tools:text="ACTIVO" />
 
-        <!-- Información central -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -57,7 +54,6 @@
             app:layout_constraintStart_toEndOf="@+id/ivMascotaTransito"
             app:layout_constraintTop_toTopOf="parent">
 
-            <!-- Nombre de la Mascota -->
             <TextView
                 android:id="@+id/tvNombreTransito"
                 android:layout_width="wrap_content"
@@ -68,7 +64,6 @@
                 android:textStyle="italic"
                 tools:text="Pipo" />
 
-            <!-- Rango de Fechas -->
             <TextView
                 android:id="@+id/tvFechasTransito"
                 android:layout_width="wrap_content"
@@ -78,7 +73,6 @@
                 android:textSize="13sp"
                 tools:text="12 May 2026 → 28 Jun 2026" />
 
-            <!-- Subtítulo de Raza y Ciudad -->
             <TextView
                 android:id="@+id/tvDetallesTransito"
                 android:layout_width="wrap_content"

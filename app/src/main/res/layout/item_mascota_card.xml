@@ -6,7 +6,6 @@
     android:orientation="vertical"
     android:padding="8dp">
 
-    <!-- Card de la imagen -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardMascota"
         android:layout_width="match_parent"
@@ -23,7 +22,6 @@
             android:src="@drawable/ic_launcher_foreground" />
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- Nombre de la mascota -->
     <TextView
         android:id="@+id/tvNombreCard"
         android:layout_width="wrap_content"
@@ -35,7 +33,6 @@
         android:textSize="18sp"
         android:textStyle="italic" />
 
-    <!-- Subtítulo (Especie • Edad) -->
     <TextView
         android:id="@+id/tvSubtituloCard"
         android:layout_width="wrap_content"
@@ -45,7 +42,6 @@
         android:textColor="@color/muted_foreground"
         android:textSize="12sp" />
 
-    <!-- Badge/Etiqueta de Estado -->
     <TextView
         android:id="@+id/tvEstadoCard"
         android:layout_width="wrap_content"
@@ -58,5 +54,36 @@
         android:textColor="@color/primary"
         android:textSize="10sp"
         android:textStyle="bold" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginTop="8dp">
+
+        <CheckBox
+            android:id="@+id/cbEstadoCard"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Estado"
+            android:textColor="@color/app_foreground"
+            android:textSize="12sp"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/btnEditarCard"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_button_primary"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="0dp"
+            android:text="EDITAR"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+    </LinearLayout>
 
 </LinearLayout>

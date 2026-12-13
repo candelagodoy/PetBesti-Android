@@ -15,7 +15,6 @@
         android:layout_height="wrap_content"
         android:padding="16dp">
 
-        <!-- Imagen circular de la mascota -->
         <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/ivMascota"
             android:layout_width="64dp"
@@ -27,7 +26,6 @@
             app:layout_constraintStart_toStartOf="parent"
             android:src="@drawable/ic_launcher_foreground" />
 
-        <!-- Textos informativos -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -67,13 +65,11 @@
                 android:layout_marginTop="2dp" />
         </LinearLayout>
 
-        <!-- Flecha a la derecha -->
         <ImageView
             android:id="@+id/ivArrow"
-            android:layout_width="20dp"
-            android:layout_height="20dp"
-            android:src="@drawable/ic_launcher_foreground"
-            app:tint="@color/muted_foreground"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/ic_detalle"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />

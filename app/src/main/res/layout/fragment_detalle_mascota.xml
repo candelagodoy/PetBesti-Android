@@ -17,7 +17,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-            <!-- Imagen de Cabecera -->
             <ImageView
                 android:id="@+id/ivFotoDetalle"
                 android:layout_width="match_parent"
@@ -28,7 +27,6 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent" />
 
-            <!-- Botón Atrás -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardVolver"
                 android:layout_width="40dp"
@@ -47,11 +45,9 @@
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:layout_gravity="center"
-                    android:src="@drawable/ic_launcher_foreground"
-                    app:tint="#FFFFFF" />
+                    android:src="@drawable/ic_atras" />
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Card contenedor de información -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardInfoDetalle"
                 android:layout_width="match_parent"
@@ -70,7 +66,6 @@
                     android:layout_height="wrap_content"
                     android:padding="24dp">
 
-                    <!-- Nombre de la Mascota -->
                     <TextView
                         android:id="@+id/tvNombreDetalle"
                         android:layout_width="wrap_content"
@@ -83,7 +78,6 @@
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
-                    <!-- Insignia de Estado -->
                     <TextView
                         android:id="@+id/tvEstadoDetalle"
                         android:layout_width="wrap_content"
@@ -99,7 +93,6 @@
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="@+id/tvNombreDetalle" />
 
-                    <!-- Subtítulo (Raza • Edad • Ubicación) -->
                     <TextView
                         android:id="@+id/tvSubtituloDetalle"
                         android:layout_width="0dp"
@@ -112,7 +105,6 @@
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/tvNombreDetalle" />
 
-                    <!-- Descripción -->
                     <TextView
                         android:id="@+id/tvDescripcionDetalle"
                         android:layout_width="0dp"
@@ -126,7 +118,6 @@
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/tvSubtituloDetalle" />
 
-                    <!-- Fichas de Atributos (TIPO, TAMAÑO, ENERGÍA) -->
                     <LinearLayout
                         android:id="@+id/layoutChips"
                         android:layout_width="match_parent"
@@ -137,7 +128,6 @@
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintEnd_toEndOf="parent">
 
-                        <!-- Chip Tipo -->
                         <com.google.android.material.card.MaterialCardView
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
@@ -174,7 +164,6 @@
                             </LinearLayout>
                         </com.google.android.material.card.MaterialCardView>
 
-                        <!-- Chip Tamaño -->
                         <com.google.android.material.card.MaterialCardView
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
@@ -211,7 +200,6 @@
                             </LinearLayout>
                         </com.google.android.material.card.MaterialCardView>
 
-                        <!-- Chip Energía -->
                         <com.google.android.material.card.MaterialCardView
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
@@ -248,7 +236,6 @@
                         </com.google.android.material.card.MaterialCardView>
                     </LinearLayout>
 
-                    <!-- Mensajes de estado / confirmación -->
                     <TextView
                         android:id="@+id/tvMensajeDetalle"
                         android:layout_width="match_parent"
@@ -271,7 +258,6 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <!-- Botones de Acción Fijos Inferiores -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

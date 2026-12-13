@@ -1,7 +1,7 @@
 package com.example.petbesti.ui.mascotas;
 
+import android.app.AlertDialog;
 import android.os.Bundle;
-import android.os.RecoverySystem;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,7 +11,6 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.navigation.NavHost;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -33,13 +32,21 @@ public class MascotasFragment extends Fragment {
         mViewModel = new ViewModelProvider(this).get(MascotasViewModel.class);
         binding = FragmentMascotasBinding.inflate(inflater, container, false);
 
-        binding.rvMascotas.setLayoutManager(new GridLayoutManager(getContext(), 2));
-
         mViewModel.getMMascotas().observe(getViewLifecycleOwner(), new Observer<List<Mascota>>() {
             @Override
             public void onChanged(List<Mascota> mascotas) {
                 if (mascotas != null) {
-                    MascotaAdapter adapter = new MascotaAdapter(mascotas, getContext());
+                    boolean esMisPublicaciones = binding.chipMisPublicaciones.isChecked();
+                    MascotaAdapter adapter = new MascotaAdapter(mascotas, getContext(), esMisPublicaciones, mascota -> {
+                        new AlertDialog.Builder(requireContext())
+                                .setTitle("Confirmar eliminación")
+                                .setMessage("¿Estás seguro de que deseas eliminar la mascota " + mascota.getNombre() + "?")
+                                .setPositiveButton("Sí", (dialog, which) -> {
+                                    mViewModel.eliminarMascota(mascota);
+                                })
+                                .setNegativeButton("Cancelar", null)
+                                .show();
+                    });
                     GridLayoutManager glm = new GridLayoutManager(getContext(), 2);
                     RecyclerView rv = binding.rvMascotas;
                     rv.setLayoutManager(glm);
@@ -48,7 +55,19 @@ public class MascotasFragment extends Fragment {
             }
         });
 
-        mViewModel.leerMascotas();
+        binding.chipMisPublicaciones.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (isChecked) {
+                mViewModel.leerMascotasPublicadas();
+            } else {
+                mViewModel.leerMascotas();
+            }
+        });
+
+        if (binding.chipMisPublicaciones.isChecked()) {
+            mViewModel.leerMascotasPublicadas();
+        } else {
+            mViewModel.leerMascotas();
+        }
 
         binding.btnAgregarMascota.setOnClickListener(v ->
                 NavHostFragment.findNavController(this)

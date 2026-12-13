@@ -11,6 +11,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.Navigation;
 
 import com.bumptech.glide.Glide;
 import com.example.petbesti.R;
@@ -32,7 +33,11 @@ public class DetalleMascotaFragment extends Fragment {
         mViewModel = new ViewModelProvider(this).get(DetalleMascotaViewModel.class);
         binding = FragmentDetalleMascotaBinding.inflate(inflater, container, false);
 
-        View.OnClickListener volverListener = v -> requireActivity().getOnBackPressedDispatcher().onBackPressed();
+        View.OnClickListener volverListener = v -> {
+            if (!Navigation.findNavController(v).navigateUp()) {
+                requireActivity().getOnBackPressedDispatcher().onBackPressed();
+            }
+        };
         binding.btnVolver.setOnClickListener(volverListener);
         binding.cardVolver.setOnClickListener(volverListener);
 

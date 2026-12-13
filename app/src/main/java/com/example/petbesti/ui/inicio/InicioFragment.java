@@ -40,6 +40,10 @@ public class InicioFragment extends Fragment {
             Navigation.findNavController(v).navigate(R.id.action_nav_inicio_to_misSolicitudesFragment)
         );
 
+        binding.btnPublicar.setOnClickListener(v ->
+            Navigation.findNavController(v).navigate(R.id.action_nav_inicio_to_cargarMascotaFragment)
+        );
+
         mViewModel.getMResumen().observe(getViewLifecycleOwner(), new Observer<Resumen>() {
             @Override
             public void onChanged(Resumen resumen) {

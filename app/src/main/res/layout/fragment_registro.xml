@@ -15,7 +15,6 @@
         android:layout_height="wrap_content"
         android:padding="24dp">
 
-        <!-- Botón Atrás Unificado -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardVolver"
             android:layout_width="44dp"
@@ -35,8 +34,7 @@
                 android:layout_height="20dp"
                 android:layout_gravity="center"
                 android:contentDescription="Volver"
-                android:src="@drawable/ic_back"
-                app:tint="@color/app_foreground" />
+                android:src="@drawable/ic_atras" />
         </com.google.android.material.card.MaterialCardView>
 
         <TextView
@@ -65,7 +63,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tvTitleRegistro" />
 
-        <!-- NOMBRE -->
         <TextView
             android:id="@+id/tvNombre"
             android:layout_width="wrap_content"
@@ -92,7 +89,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tvNombre" />
 
-        <!-- APELLIDO -->
         <TextView
             android:id="@+id/tvApellido"
             android:layout_width="wrap_content"
@@ -119,7 +115,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tvApellido" />
 
-        <!-- DIRECCION -->
         <TextView
             android:id="@+id/tvDireccion"
             android:layout_width="wrap_content"
@@ -146,7 +141,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tvDireccion" />
 
-        <!-- TELEFONO -->
         <TextView
             android:id="@+id/tvTelefono"
             android:layout_width="wrap_content"
@@ -173,7 +167,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tvTelefono" />
 
-        <!-- EMAIL -->
         <TextView
             android:id="@+id/tvEmail"
             android:layout_width="wrap_content"
@@ -200,7 +193,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tvEmail" />
 
-        <!-- CONTRASEÑA -->
         <TextView
             android:id="@+id/tvClave"
             android:layout_width="wrap_content"
@@ -213,21 +205,32 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/etEmail" />
 
-        <EditText
-            android:id="@+id/etClave"
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilClave"
             android:layout_width="0dp"
-            android:layout_height="50dp"
+            android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:background="@drawable/bg_input_field"
-            android:hint="••••••••"
-            android:inputType="textPassword"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
+            app:boxBackgroundMode="none"
+            app:endIconMode="password_toggle"
+            app:endIconTint="@color/text_gray"
+            app:hintEnabled="false"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvClave" />
+            app:layout_constraintTop_toBottomOf="@+id/tvClave">
 
-        <!-- SOBRE MI -->
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etClave"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/bg_input_field"
+                android:hint="••••••••"
+                android:inputType="textPassword"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:textColor="@color/black" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
         <TextView
             android:id="@+id/tvSobreMi"
             android:layout_width="wrap_content"
@@ -238,7 +241,7 @@
             android:textColor="@color/text_gray"
             android:textSize="11sp"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/etClave" />
+            app:layout_constraintTop_toBottomOf="@+id/tilClave" />
 
         <EditText
             android:id="@+id/etSobreMi"
@@ -254,7 +257,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tvSobreMi" />
 
-        <!-- MENSAJE -->
         <TextView
             android:id="@+id/tvMensaje"
             android:layout_width="0dp"
@@ -267,7 +269,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/etSobreMi" />
 
-        <!-- BOTÓN REGISTRAR -->
         <Button
             android:id="@+id/btnRegistrar"
             android:layout_width="0dp"
@@ -282,7 +283,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tvMensaje" />
 
-        <!-- BOTÓN VOLVER LOGIN -->
         <TextView
             android:id="@+id/tvVolverLogin"
             android:layout_width="wrap_content"

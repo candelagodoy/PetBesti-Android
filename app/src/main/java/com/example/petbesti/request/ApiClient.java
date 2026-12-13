@@ -118,12 +118,6 @@ public class ApiClient {
          @GET("api/Mascotas/buscarPorId/{id}")
          Call<Mascota> buscarPorId(@Header("Authorization") String token, @Path("id") int idMascota);
 
-         //@Multipart
-         //@POST("api/Mascotas/cargarMascota")
-         //Call<Mascota> cargarMascota(@Header("Authorization") String token,
-         //                            @Part MultipartBody.Part imagen,
-         //                            @Part("mascota") RequestBody mascota);
-
          @Multipart
          @POST("api/Mascotas/cargarMascota")
          Call<Mascota> cargarMascota(
@@ -162,6 +156,19 @@ public class ApiClient {
          @POST("api/SolicitudesTransito/cargarSolicitud")
          Call<SolicitudTransito> solicitarTransito(@Header("Authorization") String token,
                                                    @Body SolicitudTransito solicitud);
+
+         @GET("api/SolicitudesTransito")
+         Call<List<SolicitudTransito>> solicitudesTransito(@Header("Authorization") String token);
+
+         @GET("api/SolicitudesAdopcion")
+         Call<List<SolicitudAdopcion>> solicitudesAdopcion(@Header("Authorization") String token);
+
+         @GET("api/Mascotas")
+         Call<List<Mascota>> mascotasPublicadas(@Header("Authorization") String token);
+
+         @PUT("api/Mascotas/actualizarEstado")
+         Call<ResponseBody> eliminarMascota(@Header("Authorization") String token,@Body Mascota m);
+
 
      }
 }

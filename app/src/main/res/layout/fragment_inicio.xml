@@ -61,8 +61,8 @@
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardImpacto"
-            android:layout_width="371dp"
-            android:layout_height="148dp"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
             android:layout_marginStart="24dp"
             android:layout_marginTop="24dp"
             android:layout_marginEnd="24dp"
@@ -74,42 +74,39 @@
             app:layout_constraintTop_toBottomOf="@+id/linearLayout">
 
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:layout_width="353dp"
-                android:layout_height="match_parent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:padding="20dp">
 
                 <TextView
                     android:id="@+id/tvTuImpacto"
-                    android:layout_width="136dp"
-                    android:layout_height="24dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:letterSpacing="0.1"
                     android:text="✨ TU IMPACTO"
-                    android:textColor="@color/black"
+                    android:textColor="#FFFFFF"
                     android:textSize="12sp"
                     android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="@+id/btnPublicar"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <!-- Botón + Publicar -->
-
-                <!-- Columna 1: Tránsitos -->
+                    app:layout_constraintTop_toTopOf="@+id/btnPublicar" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnPublicar"
-                    style="?attr/materialButtonOutlinedStyle"
                     android:layout_width="wrap_content"
-                    android:layout_height="36dp"
-                    android:layout_marginEnd="4dp"
+                    android:layout_height="44dp"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp"
                     android:text="+ Publicar"
-                    android:textColor="#FFFFFF"
-                    android:textSize="12sp"
-                    app:cornerRadius="18dp"
-                    app:layout_constraintBottom_toBottomOf="@+id/tvTuImpacto"
+                    android:textAllCaps="false"
+                    android:textColor="@color/primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="#FFFFFF"
+                    app:cornerRadius="22dp"
+                    app:elevation="3dp"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintVertical_bias="0.333"
-                    app:strokeColor="#FFFFFF"
-                    app:strokeWidth="1dp" />
+                    app:layout_constraintTop_toTopOf="parent" />
 
                 <LinearLayout
                     android:id="@+id/layoutTransitos"
@@ -140,7 +137,6 @@
                         android:textStyle="bold" />
                 </LinearLayout>
 
-                <!-- Línea divisoria vertical -->
                 <View
                     android:id="@+id/divider"
                     android:layout_width="1dp"
@@ -151,7 +147,6 @@
                     app:layout_constraintStart_toEndOf="@+id/layoutTransitos"
                     app:layout_constraintTop_toTopOf="@+id/layoutTransitos" />
 
-                <!-- Columna 2: Adopciones -->
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -184,7 +179,6 @@
 
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Botón / Card Mis Solicitudes -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardMisSolicitudes"
             android:layout_width="match_parent"
@@ -208,7 +202,6 @@
                 android:paddingHorizontal="20dp"
                 android:paddingVertical="14dp">
 
-                <!-- Circle Icon Container -->
                 <FrameLayout
                     android:id="@+id/flIconContainer"
                     android:layout_width="48dp"
@@ -227,7 +220,6 @@
                         app:tint="#568B6E" />
                 </FrameLayout>
 
-                <!-- Text Container -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -261,7 +253,6 @@
                         android:textStyle="italic" />
                 </LinearLayout>
 
-                <!-- Chevron Right Icon -->
                 <ImageView
                     android:id="@+id/ivChevronSolicitudes"
                     android:layout_width="20dp"
@@ -277,7 +268,6 @@
 
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Sección Recién Llegados -->
         <TextView
             android:id="@+id/tvTituloRecienLlegados"
             android:layout_width="wrap_content"

@@ -57,10 +57,8 @@ public class PerfilViewModel extends AndroidViewModel {
 
             if (!validarCampoVacio(nombre, "El nombre no puede estar vacío")) esValido = false;
             if (!validarCampoVacio(apellido, "El apellido no puede estar vacío")) esValido = false;
-            if (!validarCampoVacio(direccion, "La dirección no puede estar vacía")) esValido = false;
-            if (!validarTelefono(telefono)) esValido = false;
             if (!validarCampoVacio(email, "El email no puede estar vacío")) esValido = false;
-            if (!validarCampoVacio(sobreMi, "El sobre mí no puede estar vacío")) esValido = false;
+            if(telefono != null && !validarTelefono(telefono)) esValido = false;
 
             if (!esValido) {
                 Log.d("PETBESTI", "Validación fallida:\n" + mensajeError);
@@ -91,6 +89,7 @@ public class PerfilViewModel extends AndroidViewModel {
                 @Override
                 public void onResponse(Call<Usuario> call, Response<Usuario> response) {
                    if(response.isSuccessful()){
+                       mUsuario.postValue(response.body());
                        mMensaje.postValue("Usuario actualizado exitosamente");
                    }else{
                        mMensaje.postValue("Error al actualizar el usuario");
@@ -143,10 +142,7 @@ public class PerfilViewModel extends AndroidViewModel {
     }
 
     private boolean validarTelefono(String telefono) {
-        if (telefono == null || telefono.isBlank()) {
-            mensajeError += "El teléfono no puede estar vacío\n";
-            return false;
-        }
+
         if (!telefono.matches("\\d+")) {
             mensajeError += "El teléfono solo debe contener números\n";
             return false;

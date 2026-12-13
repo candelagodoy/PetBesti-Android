@@ -18,6 +18,9 @@
         <action
             android:id="@+id/action_nav_inicio_to_misSolicitudesFragment"
             app:destination="@id/misSolicitudesFragment" />
+        <action
+            android:id="@+id/action_nav_inicio_to_cargarMascotaFragment"
+            app:destination="@id/cargarMascotaFragment" />
     </fragment>
 
     <fragment

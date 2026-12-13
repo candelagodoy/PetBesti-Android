@@ -8,12 +8,15 @@ import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
+import androidx.navigation.Navigation;
 
 import android.provider.MediaStore;
 import android.util.Log;
@@ -40,7 +43,6 @@ public class CargarMascotaFragment extends Fragment {
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        abrirGaleria();
     }
 
 
@@ -52,7 +54,11 @@ public class CargarMascotaFragment extends Fragment {
 
         abrirGaleria();
 
-        View.OnClickListener volverListener = v -> requireActivity().getOnBackPressedDispatcher().onBackPressed();
+        View.OnClickListener volverListener = v -> {
+            if (!Navigation.findNavController(v).navigateUp()) {
+                requireActivity().getOnBackPressedDispatcher().onBackPressed();
+            }
+        };
         binding.btnVolver.setOnClickListener(volverListener);
         binding.cardVolver.setOnClickListener(volverListener);
 
@@ -69,6 +75,12 @@ public class CargarMascotaFragment extends Fragment {
             public void onChanged(String s) {
                 if (s != null && !s.isBlank()) {
                     binding.tvMensaje.setText(s);
+                    Boolean exito = mViewModel.getMExito().getValue();
+                    if (Boolean.TRUE.equals(exito)) {
+                        binding.tvMensaje.setTextColor(ContextCompat.getColor(requireContext(), R.color.primary));
+                    } else {
+                        binding.tvMensaje.setTextColor(Color.parseColor("#D32F2F"));
+                    }
                     binding.tvMensaje.setVisibility(View.VISIBLE);
                 } else {
                     binding.tvMensaje.setText("");
@@ -88,13 +100,16 @@ public class CargarMascotaFragment extends Fragment {
 
         mViewModel.getMExito().observe(getViewLifecycleOwner(), new Observer<Boolean>() {
             @Override
-                public void onChanged(Boolean aBoolean) {
+            public void onChanged(Boolean aBoolean) {
                 if (aBoolean != null && aBoolean) {
                     esExito = true;
+                    binding.tvMensaje.setTextColor(ContextCompat.getColor(requireContext(), R.color.primary));
                     setFormularioHabilitado(false);
                     binding.btnPublicar.setText("Cargar otra");
                     binding.btnPublicar.setEnabled(true);
                     binding.btnVolverListado.setVisibility(View.VISIBLE);
+                } else if (Boolean.FALSE.equals(aBoolean)) {
+                    binding.tvMensaje.setTextColor(Color.parseColor("#D32F2F"));
                 }
             }
         });

@@ -2,23 +2,23 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/nav_inicio"
-        android:icon="@drawable/ic_launcher_foreground"
+        android:icon="@drawable/ic_home"
         android:title="Inicio" />
     <item
         android:id="@+id/nav_mascotas"
-        android:icon="@drawable/ic_launcher_foreground"
+        android:icon="@drawable/ic_mascotas"
         android:title="Mascotas" />
     <item
         android:id="@+id/nav_transitos"
-        android:icon="@drawable/ic_launcher_foreground"
+        android:icon="@drawable/ic_transito"
         android:title="Tránsitos" />
     <item
         android:id="@+id/nav_adopciones"
-        android:icon="@drawable/ic_launcher_foreground"
+        android:icon="@drawable/ic_adopcion"
         android:title="Adopciones" />
     <item
         android:id="@+id/nav_perfil"
-        android:icon="@drawable/ic_launcher_foreground"
+        android:icon="@drawable/ic_perfil"
         android:title="Perfil" />
 
 </menu>
