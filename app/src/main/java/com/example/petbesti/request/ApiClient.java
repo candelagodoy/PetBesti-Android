@@ -169,6 +169,20 @@ public class ApiClient {
          @PUT("api/Mascotas/actualizarEstado")
          Call<ResponseBody> eliminarMascota(@Header("Authorization") String token,@Body Mascota m);
 
+         @Multipart
+         @PUT("api/Mascotas/editar/{id}")
+         Call<ResponseBody> editarMascota(
+                 @Header("Authorization") String token,
+                 @Path("id") int idMascota,
+                 @Part MultipartBody.Part fotoFile, // Puede ser null si el usuario no cambia la foto
+                 @Part("Nombre") RequestBody nombre,
+                 @Part("Especie") RequestBody especie,
+                 @Part("Raza") RequestBody raza,
+                 @Part("Edad") RequestBody edad,
+                 @Part("Tamanio") RequestBody tamanio,
+                 @Part("Descripcion") RequestBody descripcion,
+                 @Part("UnidadEdad") RequestBody unidadEdad
+         );
 
      }
 }

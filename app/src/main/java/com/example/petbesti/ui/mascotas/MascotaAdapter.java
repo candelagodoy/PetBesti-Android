@@ -69,6 +69,12 @@ public class MascotaAdapter extends RecyclerView.Adapter<MascotaAdapter.MascotaV
         if (esMisPublicaciones) {
             holder.cbEstadoCard.setVisibility(View.VISIBLE);
             holder.btnEditarCard.setVisibility(View.VISIBLE);
+            holder.btnEditarCard.setOnClickListener(v -> {
+                Bundle bundle = new Bundle();
+                bundle.putInt("idMascota", mActual.getIdMascota());
+                bundle.putSerializable("mascota", mActual);
+                Navigation.findNavController(v).navigate(R.id.action_nav_mascotas_to_actualizarMascotaFragment, bundle);
+            });
         } else {
             holder.cbEstadoCard.setVisibility(View.GONE);
             holder.btnEditarCard.setVisibility(View.GONE);

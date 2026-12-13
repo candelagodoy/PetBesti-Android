@@ -69,6 +69,8 @@ public class MascotasFragment extends Fragment {
             mViewModel.leerMascotas();
         }
 
+
+
         binding.btnAgregarMascota.setOnClickListener(v ->
                 NavHostFragment.findNavController(this)
                         .navigate(R.id.action_nav_mascotas_to_cargarMascotaFragment));

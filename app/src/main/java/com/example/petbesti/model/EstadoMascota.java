@@ -1,31 +1,31 @@
 package com.example.petbesti.model;
 
 public class EstadoMascota {
-    private int IdEstado;
-    private String NombreEstado;
+    private int idEstado;
+    private String nombreEstado;
 
     public EstadoMascota() {
     }
 
     public EstadoMascota(int idEstado, String nombreEstado) {
-        this.IdEstado = idEstado;
-        this.NombreEstado = nombreEstado;
+        this.idEstado = idEstado;
+        this.nombreEstado = nombreEstado;
     }
 
     public int getIdEstado() {
-        return IdEstado;
+        return idEstado;
     }
 
     public void setIdEstado(int idEstado) {
-        this.IdEstado = idEstado;
+        this.idEstado = idEstado;
     }
 
     public String getNombreEstado() {
-        return NombreEstado;
+        return nombreEstado;
     }
 
     public void setNombreEstado(String nombreEstado) {
-        this.NombreEstado = nombreEstado;
+        this.nombreEstado = nombreEstado;
     }
 
 }

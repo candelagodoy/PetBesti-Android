@@ -104,8 +104,14 @@ public class DetalleMascotaFragment extends Fragment {
             public void onChanged(Mascota mascota) {
                 if (mascota != null) {
                     binding.tvNombreDetalle.setText(mascota.getNombre());
-                    binding.tvEstadoDetalle.setText(mascota.getEstadoMascota());
-                    binding.tvSubtituloDetalle.setText(mascota.getRaza() + " • " + mascota.getEdad() + " " + mascota.getUnidadEdad() );
+
+                    String estadoTexto = "";//depende de que endpoint venga el nombreEstado.
+                    if (mascota.getEstado() != null && mascota.getEstado().getNombreEstado() != null) {
+                        estadoTexto = mascota.getEstado().getNombreEstado();
+                    } else if (mascota.getEstadoMascota() != null) {
+                        estadoTexto = mascota.getEstadoMascota();
+                    }
+                    binding.tvEstadoDetalle.setText(estadoTexto);
                     binding.tvDescripcionDetalle.setText(mascota.getDescripcion());
                     binding.tvTipo.setText(mascota.getEspecie());
                     binding.tvTamanio.setText(mascota.getTamanio());

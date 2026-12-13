@@ -115,7 +115,6 @@ public class CargarMascotaViewModel extends AndroidViewModel {
             //RequestBody mascotaBody = RequestBody.create(MediaType.parse(
                     //"application/json; charset=utf-8"), mascotaJson);
 
-            // 2. Preparar los RequestBody de cada campo de texto
             MediaType textType = MediaType.parse("text/plain");
             RequestBody nombrePart = RequestBody.create(textType, nombre);
             RequestBody especiePart = RequestBody.create(textType, especie);
