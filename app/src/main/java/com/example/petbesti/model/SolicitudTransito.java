@@ -1,5 +1,7 @@
 package com.example.petbesti.model;
 
+import com.google.gson.annotations.SerializedName;
+
 import java.io.Serializable;
 import java.util.Date;
 
@@ -10,6 +12,7 @@ public class SolicitudTransito implements Serializable {
     private int idMascota;
     private Mascota mascota;
     private int idEstado;
+    @SerializedName("estado")
     private EstadoTransito estadoTransito;
     private String fechaInicio;
     private String fechaFin;

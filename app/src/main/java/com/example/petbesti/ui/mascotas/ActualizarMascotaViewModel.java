@@ -146,11 +146,22 @@ public class ActualizarMascotaViewModel extends AndroidViewModel {
                 @Override
                 public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
                     if (response.isSuccessful()) {
-                        mMensaje.postValue("Mascota actualizada correctamente");
+                        mMensaje.postValue("Mascota actualizada correctamente.Si modificó la foto,espere a ser aprobada nuevamente");
                         mExito.postValue(true);
                     } else {
-                        mMensaje.postValue("Error al actualizar la mascota");
                         mExito.postValue(false);
+                        try {
+                            String errorMsg = response.errorBody() != null ? response.errorBody().string() : null;
+
+                            if (errorMsg != null && !errorMsg.trim().isEmpty()) {
+                                mMensaje.postValue(errorMsg);
+                            } else {
+                                mMensaje.postValue("Ocurrió un error inesperado."); // Mensaje general si viene vacío
+                            }
+                        } catch (Exception e) {
+                            mMensaje.postValue("Ocurrió un error al procesar la respuesta."); // Mensaje general si falla la lectura
+                        }
+
                     }
                 }
 

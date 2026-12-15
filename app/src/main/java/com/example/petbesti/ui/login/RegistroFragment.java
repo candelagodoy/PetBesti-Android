@@ -31,9 +31,7 @@ public class RegistroFragment extends Fragment {
         mViewModel = new ViewModelProvider(this).get(RegistroViewModel.class);
 
         View.OnClickListener volverListener = v -> {
-            if (!Navigation.findNavController(v).navigateUp()) {
-                requireActivity().getOnBackPressedDispatcher().onBackPressed();
-            }
+            requireActivity().getOnBackPressedDispatcher().onBackPressed();
         };
 
         binding.btnVolver.setOnClickListener(volverListener);
@@ -69,6 +67,8 @@ public class RegistroFragment extends Fragment {
 
             mViewModel.registrar(nombre, apellido, direccion, telefono, email, clave, sobreMi);
         });
+
+
 
         return binding.getRoot();
     }

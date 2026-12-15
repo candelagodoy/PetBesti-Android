@@ -80,8 +80,21 @@ public class MascotasViewModel extends AndroidViewModel{
         llamada.enqueue(new Callback<ResponseBody>() {
             @Override
             public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
-                Toast.makeText(getApplication(), "Mascota eliminada", Toast.LENGTH_SHORT).show();
-                leerMascotasPublicadas();
+                if (response.isSuccessful()) {
+                    Toast.makeText(getApplication(), "Mascota eliminada", Toast.LENGTH_SHORT).show();
+                    leerMascotasPublicadas();
+                } else {
+                    try {
+                        String errorMsg = response.errorBody() != null ? response.errorBody().string() : null;
+
+                        if (errorMsg != null && !errorMsg.trim().isEmpty()) {
+                            Toast.makeText(getApplication(), errorMsg, Toast.LENGTH_SHORT).show();
+                        } else {
+                            Toast.makeText(getApplication(), "Ocurrió un error inesperado.", Toast.LENGTH_SHORT).show();
+                        }
+                    } catch (Exception e) {
+                        Toast.makeText(getApplication(), "Ocurrió un error al procesar la respuesta.", Toast.LENGTH_SHORT).show();                    }
+                }
             }
 
             @Override

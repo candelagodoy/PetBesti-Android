@@ -136,8 +136,18 @@ public class CargarMascotaViewModel extends AndroidViewModel {
                         mMensaje.postValue("Mascota cargada correctamente, espere a que se apruebe");
                         mExito.postValue(true);
                     }else{
-                        mMensaje.postValue("Error al cargar la mascota");
                         mExito.postValue(false);
+                        try {
+                            String errorMsg = response.errorBody() != null ? response.errorBody().string() : null;
+                            if (errorMsg != null && !errorMsg.trim().isEmpty()) {
+                                mMensaje.postValue(errorMsg);
+                            } else {
+                                mMensaje.postValue("Ocurrió un error inesperado.");
+                            }
+                        } catch (Exception e) {
+                            mMensaje.postValue("Ocurrió un error al procesar la respuesta.");
+                        }
+
                     }
                 }
 

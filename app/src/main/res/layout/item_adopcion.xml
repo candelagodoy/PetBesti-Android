@@ -18,26 +18,15 @@
         <ImageView
             android:id="@+id/ivMascotaAdopcion"
             android:layout_width="match_parent"
-            android:layout_height="220dp"
+            android:layout_height="wrap_content"
+            android:adjustViewBounds="true"
+            android:maxHeight="320dp"
             android:contentDescription="@string/img_mascota_adopcion"
-            android:scaleType="centerCrop"
+            android:scaleType="fitCenter"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             tools:src="@tools:sample/backgrounds/scenic" />
-
-        <ImageView
-            android:id="@+id/ivHeartIcon"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginEnd="16dp"
-            android:background="@drawable/bg_circle_white"
-            android:contentDescription="@string/favorito"
-            android:padding="10dp"
-            android:src="@drawable/ic_heart"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/layoutInfo"
@@ -75,10 +64,12 @@
                 android:textColor="#3D7D5D"
                 android:textSize="11sp"
                 android:textStyle="bold"
+                android:visibility="gone"
                 app:layout_constraintBottom_toBottomOf="@+id/tvNombreAdopcion"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="@+id/tvNombreAdopcion"
-                tools:text="CONFIRMADA" />
+                tools:text="CONFIRMADA"
+                tools:visibility="visible" />
 
             <TextView
                 android:id="@+id/tvDetallesAdopcion"
@@ -90,7 +81,23 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/tvNombreAdopcion"
-                tools:text="Labrador • Adoptado el 08 Nov 2025" />
+                tools:text="Labrador • 2 años • Publicado el 08 Nov 2025" />
+
+            <TextView
+                android:id="@+id/tvDescripcionAdopcion"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/app_foreground"
+                android:textSize="13sp"
+                android:maxLines="3"
+                android:ellipsize="end"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvDetallesAdopcion"
+                tools:text="Es un perrito muy juguetón y cariñoso, le encanta correr."
+                tools:visibility="visible" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 

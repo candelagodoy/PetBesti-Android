@@ -69,11 +69,16 @@ public class DetalleMascotaFragment extends Fragment {
         });
 
         binding.btnSolicitarTransito.setOnClickListener(v -> {
+            com.google.android.material.datepicker.CalendarConstraints constraints =
+                    new com.google.android.material.datepicker.CalendarConstraints.Builder()
+                            .setValidator(com.google.android.material.datepicker.DateValidatorPointForward.now())
+                            .build();
+
             com.google.android.material.datepicker.MaterialDatePicker<androidx.core.util.Pair<Long, Long>> dateRangePicker =
                     com.google.android.material.datepicker.MaterialDatePicker.Builder.dateRangePicker()
-                            // 🔹 ESTA LÍNEA HACE QUE SEA UN CUADRO PEQUEÑO FLOTANTE (NO PANTALLA COMPLETA)
-                            .setTheme(R.style.CustomMaterialCalendar)
+                            .setTheme(R.style.CustomMaterialCalendar)//flotante
                             .setTitleText("Selecciona el rango de tránsito")
+                            .setCalendarConstraints(constraints)//restricciones
                             .build();
 
             dateRangePicker.addOnPositiveButtonClickListener(selection -> {
@@ -104,6 +109,15 @@ public class DetalleMascotaFragment extends Fragment {
             public void onChanged(Mascota mascota) {
                 if (mascota != null) {
                     binding.tvNombreDetalle.setText(mascota.getNombre());
+
+                    String raza = (mascota.getRaza() != null) ? mascota.getRaza() : "";
+                    int edad = mascota.getEdad();
+                    String unidad = (mascota.getUnidadEdad() != null && !mascota.getUnidadEdad().trim().isEmpty())
+                            ? mascota.getUnidadEdad()
+                            : "años";
+
+                    String subtitulo = raza + " • " + edad + " " + unidad;
+                    binding.tvSubtituloDetalle.setText(subtitulo);
 
                     String estadoTexto = "";//depende de que endpoint venga el nombreEstado.
                     if (mascota.getEstado() != null && mascota.getEstado().getNombreEstado() != null) {

@@ -92,7 +92,17 @@ public class PerfilViewModel extends AndroidViewModel {
                        mUsuario.postValue(response.body());
                        mMensaje.postValue("Usuario actualizado exitosamente");
                    }else{
-                       mMensaje.postValue("Error al actualizar el usuario");
+                       try {
+                           String errorMsg = response.errorBody() != null ? response.errorBody().string() : null;
+
+                           if (errorMsg != null && !errorMsg.trim().isEmpty()) {
+                               mMensaje.postValue(errorMsg);
+                           } else {
+                               mMensaje.postValue("Ocurrió un error inesperado.");
+                           }
+                       } catch (Exception e) {
+                           mMensaje.postValue("Ocurrió un error al procesar la respuesta.");
+                       }
                    }
 
                 }

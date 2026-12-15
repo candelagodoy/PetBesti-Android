@@ -57,19 +57,19 @@ public class DetalleMascotaViewModel extends AndroidViewModel {
     }
     private void calcularVisibilidadBotones(int idEstado) {
         switch (idEstado) {
-            case 1: // Disponible -> Ambos verdaderos
+            case 1: // Disponible
                 mMostrarBotonAdopcion.postValue(true);
                 mMostrarBotonTransito.postValue(true);
                 break;
-            case 2: // En adopción -> Solo adopción verdadero
+            case 2: // En adopción
                 mMostrarBotonAdopcion.postValue(true);
                 mMostrarBotonTransito.postValue(false);
                 break;
-            case 3: // En tránsito -> Solo tránsito verdadero
+            case 3: // En tránsito
                 mMostrarBotonAdopcion.postValue(false);
                 mMostrarBotonTransito.postValue(true);
                 break;
-            default: // Cualquier otro estado -> Ambos falsos
+            default: // Cualquier otro estado
                 mMostrarBotonAdopcion.postValue(false);
                 mMostrarBotonTransito.postValue(false);
                 break;
